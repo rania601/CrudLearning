@@ -1,0 +1,34 @@
+<section class="card">
+  <h2>✅ Tâches <small>(liste)</small></h2>
+
+  <form class="form" (ngSubmit)="add()">
+    <input name="title" placeholder="Nouvelle tâche..." [(ngModel)]="newTitle" />
+    <button type="submit">Ajouter</button>
+  </form>
+
+  <p class="muted">{{ remaining() }} tâche(s) restante(s) sur {{ tasks().length }}</p>
+
+  <ul class="list">
+    @for (task of tasks(); track task.id) {
+      <li [class.done]="task.done">
+        <input type="checkbox" [checked]="task.done" (change)="toggle(task)" />
+
+        @if (editingId() === task.id) {
+          <input
+            class="grow"
+            [(ngModel)]="editTitle"
+            (keyup.enter)="saveEdit(task)"
+            (keyup.escape)="editingId.set(null)"
+          />
+          <button (click)="saveEdit(task)">💾</button>
+        } @else {
+          <span class="grow" (dblclick)="startEdit(task)">{{ task.title }}</span>
+          <button class="secondary" (click)="startEdit(task)">✏️</button>
+        }
+        <button class="danger" (click)="remove(task)">🗑️</button>
+      </li>
+    } @empty {
+      <li class="empty">Aucune tâche 🎉</li>
+    }
+  </ul>
+</section>

@@ -1,0 +1,16 @@
+<header class="topbar">
+  <div>
+    <h1>CRUD Learning</h1>
+    <p>Angular 22 + .NET 11 — Create · Read · Update · Delete</p>
+  </div>
+  <div class="user">
+    <span>👋 {{ auth.session()?.name }}</span>
+    <button class="secondary" (click)="auth.logout()">Se déconnecter</button>
+  </div>
+</header>
+
+<main>
+  <app-users />
+  <app-products />
+  <app-tasks />
+</main>

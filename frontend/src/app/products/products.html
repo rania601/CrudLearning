@@ -1,0 +1,50 @@
+<section class="card">
+  <h2>📦 Produits <small>(tableau + recherche)</small></h2>
+
+  <form class="form" (ngSubmit)="save()">
+    <input name="name" placeholder="Nom" [(ngModel)]="form.name" />
+    <input name="category" placeholder="Catégorie" [(ngModel)]="form.category" />
+    <label>Prix <input name="price" type="number" step="0.01" min="0" [(ngModel)]="form.price" /></label>
+    <label>Stock <input name="stock" type="number" min="0" [(ngModel)]="form.stock" /></label>
+    <button type="submit">{{ editingId() ? 'Modifier' : 'Ajouter' }}</button>
+    @if (editingId()) {
+      <button type="button" class="secondary" (click)="reset()">Annuler</button>
+    }
+  </form>
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  <input
+    class="search"
+    placeholder="🔍 Rechercher par nom ou catégorie..."
+    [value]="search()"
+    (input)="search.set($any($event.target).value)"
+  />
+
+  <table>
+    <thead>
+      <tr><th>#</th><th>Nom</th><th>Catégorie</th><th>Prix</th><th>Stock</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      @for (p of filtered(); track p.id) {
+        <tr [class.editing]="editingId() === p.id">
+          <td>{{ p.id }}</td>
+          <td>{{ p.name }}</td>
+          <td>{{ p.category }}</td>
+          <td>{{ p.price | currency: 'EUR' }}</td>
+          <td [class.low]="p.stock < 10">{{ p.stock }}</td>
+          <td class="actions">
+            <button class="secondary" (click)="edit(p)">✏️</button>
+            <button class="danger" (click)="remove(p)">🗑️</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr><td colspan="6" class="empty">Aucun produit</td></tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr><td colspan="6">Valeur totale du stock : <strong>{{ total() | currency: 'EUR' }}</strong></td></tr>
+    </tfoot>
+  </table>
+</section>
